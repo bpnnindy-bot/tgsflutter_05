@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 
 void main() {
   runApp(const MyApp());
-  int satu = 5; 
-  int dua = 10; 
-
-  print(satu > dua);
 }
 
 class MyApp extends StatelessWidget {
@@ -13,62 +9,65 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: CombineTextPage()
+    return const MaterialApp(
+      home: CombineTextPage(),
     );
   }
 }
 
 class CombineTextPage extends StatefulWidget {
   const CombineTextPage({super.key});
+
   @override
-  State<CombineTextPage> createState() => _CombineTextPageState(); 
+  State<CombineTextPage> createState() => _CombineTextPageState();
 }
 
 class _CombineTextPageState extends State<CombineTextPage> {
   final TextEditingController input1 = TextEditingController();
   final TextEditingController input2 = TextEditingController();
-  String result = ""; 
-
-  void combineText(){
-    setState(() {
-      result = input1.text + " " + input2.text;
-    });
-  }
+  String result = "";
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Simple combine")), 
+      appBar: AppBar(title: const Text("Penjumlahan Angka")),
       body: Padding(
-        padding: const EdgeInsets.all(16), 
+        padding: const EdgeInsets.all(16),
         child: Column(
           children: [
             TextField(
               controller: input1,
+              keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                labelText: "nama",
+                labelText: "Angka 1",
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 10),
             TextField(
               controller: input2,
+              keyboardType: TextInputType.number,
               decoration: const InputDecoration(
-                labelText: "Input 2",
+                labelText: "Angka 2",
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: combineText,
-              child: const Text("Combine"),
+              onPressed: () {
+                setState(() {
+                  int a = int.tryParse(input1.text) ?? 0;
+                  int b = int.tryParse(input2.text) ?? 0;
+                  result = (a + b).toString();
+                });
+              },
+              child: const Text("Hitung"),
             ),
             const SizedBox(height: 16),
-            Text(result),
+            Text(result, style: const TextStyle(fontSize: 20)),
           ],
-        )
-      )
+        ),
+      ),
     );
   }
 }
